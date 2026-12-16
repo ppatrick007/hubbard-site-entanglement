@@ -1,5 +1,3 @@
-"""The replay must fail closed if a witness or published result is altered."""
-
 import shutil
 import pytest
 

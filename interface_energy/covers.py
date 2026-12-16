@@ -1,9 +1,3 @@
-"""Disjoint edge sets with shared sites. The search heuristic is optional.
-
-Split only the shifted repulsion at shared sites. Each full Fock-space
-floor lifts to the entire lattice even for overlapping supports.
-"""
-
 from itertools import combinations, product
 from .clusters import canonical_problem
 from .graph import Graph
@@ -41,7 +35,6 @@ def check_cover(g, u, spec, certificates):
 
 
 def splits(g, order, cap):
-    """Try all separators of the given size, smallest largest piece first."""
     neighbors = [0] * g.n
     for i, j, _ in g.edges:
         neighbors[i] |= 1 << j

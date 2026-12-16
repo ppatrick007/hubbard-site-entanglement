@@ -1,9 +1,3 @@
-"""Direct repulsive-sector checks of the plotted spectral differences.
-
-Run from the project root with Python 3.12, NumPy and SciPy. These are
-floating-point cross-checks. The bounds come from interface_energy.verify.
-"""
-
 import csv
 from ast import literal_eval
 from fractions import Fraction as F
@@ -61,7 +55,6 @@ def energy(n, edges, u):
         return (ku @ v + (kd @ v.T).T + diag * v).ravel()
 
     op = LinearOperator((diag.size,) * 2, matvec=action, dtype=float)
-    # Fixed generic starting vector for Lanczos, independent of the bounds.
     seed = np.random.default_rng(12501).normal(size=diag.size)
     val, vec = eigsh(op, k=1, which="SA", v0=seed, tol=1e-13)
     if np.linalg.norm(action(vec[:, 0]) - val[0] * vec[:, 0]) > 1e-9:

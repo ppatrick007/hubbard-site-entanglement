@@ -1,11 +1,3 @@
-"""Independent small-graph checks of the phase-uniform boundary estimate.
-
-The local test and the variational derivative are evaluated in the ordinary
-Fock basis of both transformed species. Floating point is diagnostic only.
-The prefactor and the coefficient multiplying sqrt(2) in the flux-cube
-Taylor series can separately be evaluated on rational inputs.
-"""
-
 from fractions import Fraction as F
 from itertools import product, combinations
 from math import sqrt
@@ -27,13 +19,11 @@ def constants(z, tau, U):
 
 
 def dimer_slack(U):
-    # The exact loss x in the t=1 dimer solves x(x+U)=4.
     c = constants(1, F(1), U)[-1]
     return 4 - c * (U + c)
 
 
 def flux_cube():
-    """Same pi-flux face at both ends, joined by ordinary hopping."""
     a = np.zeros((4, 4), int)
     for i in range(4):
         a[i, (i + 1) % 4] = a[(i + 1) % 4, i] = 1 if i == 3 else -1
@@ -43,12 +33,6 @@ def flux_cube():
 
 
 def cube_formula():
-    """Rational coefficient of sqrt(2) in the U^2/t loss.
-
-    The layer labels of the two holes and two particles must have product
-    +1. Write the excitation denominator as 4*sqrt(2) + d. Its reciprocal
-    has sqrt(2) coefficient 4/(32-d^2) and rational part -d/(32-d^2).
-    """
     face = flux_cube()[:4, :4]
     w = sum(F(1, 16) if i == j else F(int(face[i, j]) ** 4, 64) for i, j in product(range(4), repeat=2))
     r = c = F(0)
@@ -66,7 +50,6 @@ def cube_formula():
 
 
 def balanced_ed(h, U):
-    """Direct spinful repulsive model, hopping with interleaved spin order."""
     n = len(h)
     basis = [sum(1 << (2 * i) for i in v) for v in combinations(range(n), n // 2)]
     states = [u + 2 * d for u in basis for d in basis]
@@ -94,7 +77,6 @@ def cube_energy(U):
 
 
 def test_column(a0, psi, up, dn, i, f, U, z, tau):
-    """Check trace identities, both inverse images and the contact term."""
     m = len(up)
     dim = 2**m
     shift, delta, _ = constants(z, tau, U)
@@ -108,7 +90,6 @@ def test_column(a0, psi, up, dn, i, f, U, z, tau):
     err = max(abs(inner(psi, corr @ psi)), abs(inner(psi, beta @ psi)), abs(pair.imag))
     averaged = contact = direct = 0
     for col in psi.T:
-        # Reconstruct the original positive block, or its particle-hole image.
         v = col.reshape((dim, dim))
         q = int(np.diag(v).real.argmax()).bit_count()
         states = np.array([s for s in range(dim) if s.bit_count() == q])

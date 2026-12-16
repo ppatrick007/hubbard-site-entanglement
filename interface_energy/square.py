@@ -1,5 +1,3 @@
-"""Replay all square clusters and prove lower and attainable upper thresholds."""
-
 import argparse
 from fractions import Fraction
 
@@ -49,7 +47,11 @@ def verify(folder=BASE, workers=1):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Replay all square clusters and prove lower and attainable upper thresholds."
+        )
+    )
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     data = verify(BASE, args.workers)

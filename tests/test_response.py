@@ -3,7 +3,6 @@ from interface_energy.response import two_groups, stress
 
 
 def test_interference_counterexample_at_zero_repulsion():
-    # The two bonding orbitals are Pauli blocked on the uniform four-cycle.
     a = np.array([[0.0, -1.0], [-1.0, 0.0]])
     t = a.copy()
     d = two_groups(a, a, t, 0.0, [1, -1], [1, -1])

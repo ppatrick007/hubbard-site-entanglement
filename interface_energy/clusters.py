@@ -1,12 +1,9 @@
-"""Connected induced square-lattice clusters, reduced by congruence and signed-graph isomorphism."""
-
 from collections import defaultdict
 from itertools import product
 from .graph import Graph, shape_graph
 
 
 def normalize(points):
-    """Quotient by translations and all eight square symmetries."""
 
     def translate(seq):
         a = min(x for x, _ in seq)
@@ -20,7 +17,6 @@ def normalize(points):
 
 
 def free_shapes(max_size):
-    """Growing all free polyominoes by one occupied boundary site is exhaustive."""
     sets = {1: {((0, 0),)}}
     offsets = ((-1, 0), (0, -1), (0, 1), (1, 0))
     for size in range(2, max_size + 1):
@@ -33,11 +29,6 @@ def free_shapes(max_size):
 
 
 def signature(g, weights, label):
-    """Minimize the signed adjacency code after relabeling and a spanning-tree gauge.
-
-    Each candidate is an actual permutation and gauge of the input. A missed
-    isomorphism would cost additional work, but cannot conflate distinct graphs.
-    """
     nb = [{} for _ in range(g.n)]
     for i, j, t in g.edges:
         nb[i][j] = nb[j][i] = t
@@ -105,7 +96,6 @@ def canonical_graph(g):
 
 
 def tile_witness(shape):
-    """Translation tiling if the sites give a complete set of residues mod m."""
     m = len(shape)
     for a, b in product(range(m), repeat=2):
         if len({(a * x + b * y) % m for x, y in shape}) == m:
@@ -114,7 +104,6 @@ def tile_witness(shape):
 
 
 def classify(max_size):
-    """Regenerate the representative of each shape and field without consulting saved data."""
     shapes = free_shapes(max_size)
     grouped = {}
     for m in range(1, max_size + 1):

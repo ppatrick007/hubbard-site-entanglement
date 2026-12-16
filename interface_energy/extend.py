@@ -1,10 +1,3 @@
-"""Larger cluster floors by direct or overlapping proofs.
-
-The manifest is untrusted. The verifier regenerates every geometry, constructs
-each factor on its stated edges and splits the shifted on-site term at each
-shared vertex. No equality between two graph problems relies on a hash.
-"""
-
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
@@ -23,7 +16,6 @@ from .spectrum import bracket, certify, search
 
 
 def propose(groups):
-    """Use estimates to select small subgraphs. Checks never use the estimates."""
 
     @lru_cache(None)
     def pilot(graph, weights):
@@ -33,8 +25,6 @@ def propose(groups):
     for m in (11, 12):
         cases = sorted(set(groups[m, 0]) | set(groups[m, 1]), key=key)
         for g in cases:
-            # Targets only prioritize which matrices to generate. A cover has
-            # to clear the runner-up test with its actual checked lower bound.
             cutoff = m * (
                 {11: -0.65389, 12: -0.67983}[m] if g in groups[m, 0] else {11: -0.79569, 12: -0.82651}[m]
             )
@@ -157,8 +147,6 @@ def verify_extra(folder, cases, workers=1):
     vals = compute(folder, mapping, read_one, workers)
     out = {}
     for g, parts in mapping:
-        # For a split, independent lower bounds add. A singly occupied
-        # product has energy zero. We never add the pieces' upper bounds.
         out[g] = (
             vals[parts[0]] if len(parts) == 1 else (sum(vals[item][0] for item in parts), Fraction(0))
         )
@@ -170,7 +158,15 @@ def large_graphs(groups):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Larger cluster floors by direct or overlapping proofs.\n"
+            "\n"
+            "The manifest is untrusted. The verifier regenerates every geometry, constructs\n"
+            "each factor on its stated edges and splits the shifted on-site term at each\n"
+            "shared vertex. No equality between two graph problems relies on a hash.\n"
+        )
+    )
     parser.add_argument("--search", action="store_true")
     parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()

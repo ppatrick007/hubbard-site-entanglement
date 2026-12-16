@@ -1,5 +1,3 @@
-"""Completeness checks on the connected-cluster classification."""
-
 from itertools import product
 from interface_energy.graph import shape_graph
 from interface_energy.clusters import free_shapes, canonical_graph, normalize, tile_witness
@@ -28,7 +26,6 @@ def test_invariance_under_bond_gauge_relabel_and_translation():
 
 
 def test_sublattice_tiling():
-    # A fundamental domain of the kernel of a homomorphism to Z/m.
     s = tuple(product(range(3), range(2)))
     a, b = tile_witness(s)
     assert len({(a * x + b * y) % 6 for x, y in s}) == 6

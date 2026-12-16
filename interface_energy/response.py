@@ -1,9 +1,3 @@
-"""Independent finite Fock checks of the analytic response inequalities.
-
-These floating-point diagnostics exercise the proof on complex graphs.
-They are not used as numerical certificates or fitted constants.
-"""
-
 from functools import lru_cache
 import numpy as np
 from scipy.sparse import csr_matrix, diags, eye, kron
@@ -42,7 +36,6 @@ def mask(k, m):
 
 
 def repulsive(h, u):
-    """Original hopping for each species and a positive double-occupation term."""
     m = len(h)
     k = hopping(h)
     up_ids, r = mask(m // 2, m), mask(m - m // 2, m)
@@ -66,7 +59,6 @@ def norm2(x):
 
 
 def component(h, signs, u):
-    """Create a minimizing ensemble by projecting the identity and adding its PH image."""
     m = len(h)
     n = 1 << m
     k = hopping(h)
@@ -84,7 +76,6 @@ def component(h, signs, u):
     mat.flat[indices] = c / np.linalg.norm(c)
     if np.linalg.eigvalsh(mat).min() < -1e-10 or not np.allclose(mat, mat.conj().T):
         raise ArithmeticError("unresolved positive ground block")
-    # P maps occupation x to its complement with site particle-hole signs.
     phase = [np.prod([(-1) ** i * signs[i] for i in range(m) if x >> i & 1]) for x in digits]
     ph = (mat.conj() * np.outer(phase, phase))[::-1, ::-1]
     psi = np.stack([mat.ravel(), ph.ravel()], axis=1) / np.sqrt(2)

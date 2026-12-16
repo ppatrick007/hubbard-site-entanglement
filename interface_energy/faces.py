@@ -1,5 +1,3 @@
-"""Fixed cut of a cube into its two horizontal faces. All hopping has magnitude t."""
-
 from fractions import Fraction as F
 import gzip
 import json
@@ -13,8 +11,6 @@ GRID = tuple(map(F, ("1/8", "1/4", "1/2", 1, 2, 3, 4, 5, 6, 8, 12, 16, 24, 32, 6
 def cube(u, flux):
     if type(u) is not F or u <= 0 or type(flux) is not int or flux not in (0, 1):
         raise ValueError("requires a positive rational U/t and integer flux label")
-    # Scale hopping and U by the denominator. A negative link is placed
-    # in the same position on both faces. The four vertical faces have zero flux.
     t = u.denominator
     links = [
         (layer + i, layer + (i + 1) % 4, -t if flux and i == 3 else t)
@@ -25,8 +21,6 @@ def cube(u, flux):
 
 
 def propose(g, U):
-    # Small U produces poorly conditioned matrices. Loosen only the
-    # lower proposal, and require the final relative width independently.
     for digits in range(9, 2, -1):
         try:
             return bracket(g, U, digits)[2]

@@ -1,10 +1,3 @@
-"""Exact warning example on a 4 by 6 zero-flux torus.
-
-Pair the six columns of sites. Each pair induces C4 x P2, the cube
-K_{4,4} minus one perfect matching. A simple correlated Slater state
-in this graph beats the planar depth-eleven threshold with eight sites.
-"""
-
 from itertools import combinations
 
 import numpy as np

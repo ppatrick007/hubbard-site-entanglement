@@ -1,9 +1,3 @@
-"""Cross-check the geometry and the winning-cluster spectra by different methods.
-
-Neither floating-point diagonalization nor the counts used by this check enter
-the interval inference. Here the vectors live in the original physical sector.
-"""
-
 from ast import literal_eval
 import csv
 from fractions import Fraction as F
@@ -51,9 +45,6 @@ def all_placements(shapes, n):
 
 
 def check_orbits(n):
-    # Generate fixed shapes by growth in a single integer, quotienting only
-    # by translation. Compare the entire set to the union of dihedral orbits.
-    # Width > 2*n prevents any wraparound identification.
     shapes = free_shapes(n)
     animals = {1}
     counts = []
@@ -67,7 +58,6 @@ def check_orbits(n):
 
 
 def physical_energy(s, flux):
-    """Direct repulsive diagonalization using independent creation signs."""
     from scipy.sparse import csr_matrix
     from scipy.sparse.linalg import LinearOperator, eigsh
 

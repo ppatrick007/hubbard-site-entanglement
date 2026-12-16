@@ -1,5 +1,3 @@
-"""Sharp-number counterexamples to identifying electronic depth with extracted spins."""
-
 from fractions import Fraction as F
 import pytest
 from interface_energy.projection import dressing, cases

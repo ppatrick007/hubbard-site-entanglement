@@ -1,5 +1,3 @@
-"""Generate and replay a complete inventory of square-lattice depth thresholds."""
-
 import argparse
 import csv
 import gzip
@@ -77,7 +75,6 @@ def thresholds(data, max_size):
         for flux in (0, 1):
             eligible = {g: ss for m in range(1, k + 1) for g, ss in groups[m, flux].items()}
             lower = min(energy[g][0] / g.n for g in eligible)
-            # One translation tiling suffices for an upper bound on the optimum.
             ordered = sorted(eligible, key=lambda g: (energy[g][1] / g.n, key(g)))
             for g in ordered:
                 pair = next(
@@ -156,7 +153,11 @@ def output(folder, data, max_size):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Generate and replay a complete inventory of square-lattice depth thresholds."
+        )
+    )
     parser.add_argument("--search", action="store_true")
     parser.add_argument("--out", type=Path, required=True, help="separate output directory")
     parser.add_argument("--k", type=int, default=10)

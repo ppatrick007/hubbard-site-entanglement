@@ -1,5 +1,3 @@
-"""Examples of using global energy without overclaiming finite periodic coverage."""
-
 import pytest
 from fractions import Fraction as F
 from interface_energy.experiment import certify, model_error, table
@@ -15,7 +13,6 @@ def test_compatible_sample_and_strict_uncertainty():
 
 
 def test_narrow_torus_guard():
-    # Three disjoint winding eight-site cubes violate the planar depth-eleven floor.
     e = -F(10564, 14843)
     r = certify(table(0), 4, 6, True, e, F(0))
     assert r["largest_k_checked"] == 3

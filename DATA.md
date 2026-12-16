@@ -1,6 +1,6 @@
 # Data dictionary and verification scope
 
-The [v2.1.0 release](https://github.com/ppatrick007/hubbard-site-entanglement/releases/tag/v2.1.0) contains the input archives used with the matching source tag. SHA-256 digests, sizes and member counts are in [archives.json](data/archives.json). Tar members have paths relative to this directory. File names encode a graph or a trial, never an execution host.
+The [v2.1.1 release](https://github.com/ppatrick007/hubbard-site-entanglement/releases/tag/v2.1.1) contains the input archives used with the matching source tag. SHA-256 digests, sizes and member counts are in [archives.json](data/archives.json). Tar members have paths relative to this directory. File names encode a graph or a trial, never an execution host.
 
 | Archive | Members | Bytes | Installed directory | Role |
 | --- | ---: | ---: | --- | --- |

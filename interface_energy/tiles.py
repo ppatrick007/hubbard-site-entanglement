@@ -1,10 +1,3 @@
-"""Variational upper bounds using untransformed repulsive half-filled electrons.
-
-The problem registry fixes the tile, hopping signs, charge, repulsion and
-basis order. Each file contributes only integer amplitudes. Hopping across
-different tiles has zero expectation because each tile has sharp charge.
-"""
-
 import argparse
 from fractions import Fraction
 from itertools import combinations
@@ -27,8 +20,6 @@ def terms(graph):
         raise ValueError("the trial requires an even number of sites")
     configurations = [c for c in combinations(range(graph.n), graph.n // 2)]
     positions = {c: i for i, c in enumerate(configurations)}
-    # Apply each single hop by removing an occupied site and inserting another.
-    # Its sign is the parity of this reordering in the ordered list.
     rows, cols, values = [], [], []
     for col, c in enumerate(configurations):
         for a, b, t in graph.edges:
@@ -75,7 +66,6 @@ def quotient(g, u, amplitudes):
         raise ValueError("invalid trial coefficients")
     c = amplitudes.astype(np.int64)
     limit = max(int(c.max()), -int(c.min()))
-    # Absolute row sums also bound intermediate sums in either spin sector.
     rowsum = 2 * sum(abs(t) for i, j, t in g.edges) + u * g.n
     if limit == 0 or rowsum * limit * limit >= 2**63:
         raise ValueError("trial has zero norm or unsafe integer range")
@@ -87,11 +77,6 @@ def quotient(g, u, amplitudes):
 
 
 def margins(energy, floor11, floor12, temp):
-    """Check an exact electronic depth of twelve for a product of tiles.
-
-    The canonical entropy per site is at most ln(4). The Taylor polynomial
-    for exp(1.387) below proves the rational upper bound on ln(4).
-    """
     from math import factorial
 
     log4 = Fraction(1387, 1000)
@@ -136,6 +121,14 @@ def run(folder, search=False, output_dir=None):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Variational upper bounds using untransformed repulsive half-filled electrons.\n"
+            "\n"
+            "The problem registry fixes the tile, hopping signs, charge, repulsion and\n"
+            "basis order. Each file contributes only integer amplitudes. Hopping across\n"
+            "different tiles has zero expectation because each tile has sharp charge.\n"
+        )
+    )
     parser.add_argument("--search", action="store_true")
     run(BASE, parser.parse_args().search)

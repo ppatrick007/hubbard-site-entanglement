@@ -1,13 +1,3 @@
-"""Apply the replayed square-lattice thresholds. Example, with energies per site in units of t:
-
-  python -m interface_energy.experiment --flux 0 --rows 6 --cols 6 --energy -0.671 --error 0.005
-
-This command does not recheck spectra. Run interface_energy.verify --part square
-first. It assumes a sharp half-filled state on the specified spinful square
-lattice at U/t=4. The error is an externally justified absolute bound or
-one-sided confidence allowance, not a standard deviation.
-"""
-
 import argparse
 import csv
 from fractions import Fraction as F
@@ -28,7 +18,6 @@ def table(flux):
 
 
 def model_error(n, sum_delta_t, sum_delta_u):
-    """Bound a perturbation of the shifted Hamiltonian (one entry per undirected bond/site)."""
     if type(n) is not int or n < 1 or any(type(v) is not F or v < 0 for v in (sum_delta_t, sum_delta_u)):
         raise ValueError("use exact nonnegative error budgets")
     return (2 * sum_delta_t + sum_delta_u / 2) / n
@@ -62,7 +51,18 @@ def certify(data, rows, cols, periodic, energy, error):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Apply the replayed square-lattice thresholds. Example, with energies per site in units of t:\n"
+            "\n"
+            "  python -m interface_energy.experiment --flux 0 --rows 6 --cols 6 --energy -0.671 --error 0.005\n"
+            "\n"
+            "This command does not recheck spectra. Run interface_energy.verify --part square\n"
+            "first. It assumes a sharp half-filled state on the specified spinful square\n"
+            "lattice at U/t=4. The error is an externally justified absolute bound or\n"
+            "one-sided confidence allowance, not a standard deviation.\n"
+        )
+    )
     parser.add_argument("--flux", type=int, choices=[0, 1], required=True, help="units of pi")
     parser.add_argument("--rows", type=int, required=True)
     parser.add_argument("--cols", type=int, required=True)

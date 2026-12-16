@@ -1,5 +1,3 @@
-"""Compare signed-matrix-product contraction with ordinary, untransformed Fock space."""
-
 from fractions import Fraction as F
 from itertools import product
 import numpy as np
@@ -11,7 +9,6 @@ from interface_energy.spectrum import bracket
 
 
 def tree():
-    # Four sites. The MPS position ordering may permute the physical sites.
     c = [np.eye(4 ** (j + 1), dtype=int).reshape(4**j, 4, 4 ** (j + 1)) for j in range(3)]
     last = np.zeros((64, 4, 1), dtype=int)
     for j, x in enumerate(product(range(4), repeat=4)):

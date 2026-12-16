@@ -1,10 +1,3 @@
-"""Optional independent search. Requires a new directory.
-
-Use interface_energy.verify for the paper's stored evidence. Candidate
-tensors can differ across hardware. Every accepted floor must pass the
-same integer tests and give a strictly separated optimal cluster.
-"""
-
 from argparse import ArgumentParser
 from pathlib import Path
 from . import (
@@ -52,7 +45,15 @@ def generate(folder, workers):
 
 
 if __name__ == "__main__":
-    parser = ArgumentParser(description=__doc__)
+    parser = ArgumentParser(
+        description=(
+            "Optional independent search. Requires a new directory.\n"
+            "\n"
+            "Use interface_energy.verify for the paper's stored evidence. Candidate\n"
+            "tensors can differ across hardware. Every accepted floor must pass the\n"
+            "same integer tests and give a strictly separated optimal cluster.\n"
+        )
+    )
     parser.add_argument("output", type=Path)
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument(

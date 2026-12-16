@@ -1,9 +1,3 @@
-"""Compare the electronic product constraint with the effective spin constraint.
-
-All spin energies are measured for sum(S_i.S_j - 1/4). The interval tests
-also establish the exact zero-field optimum for the relevant even cuts.
-"""
-
 import argparse
 import json
 import math
@@ -20,7 +14,6 @@ FACTORS = {2: [-2, 1], 4: [6, -6, 1], 6: [92, -164, 84, -16, 1]}
 
 
 def determinant(m, k, h):
-    """det(2 H_m - 2 h (S_1^z-S_m^z) + (q+2 h^2)I), a polynomial in q."""
     mat, left, right = sector(m, k, False)
     a = -mat
     for j in range(len(left)):
@@ -29,7 +22,6 @@ def determinant(m, k, h):
 
 
 def coefficients(m, k):
-    """Interpolate the coefficients in y=h^2 by exact divided differences."""
     size = math.comb(m, k)
     poly = [determinant(m, k, h) for h in range(size + 1)]
     ans = [poly[0]]
@@ -53,7 +45,6 @@ def coefficients(m, k):
 
 
 def interval(poly, lo, hi):
-    """Rational Horner enclosure over an interval."""
     a = b = F(0)
     for v in reversed(poly.coeffs()):
         ends = a * lo, a * hi, b * lo, b * hi
@@ -70,15 +61,12 @@ def open_bounds(m, vectors=None):
 
 
 def even_squares(m, vectors=None):
-    """Prove e_m(h,h)+h^2 >= e_m(0,0) for all real h, for m=2,4,6."""
     factor = fmpz_poly(FACTORS[m])
     e_lo, e_hi = open_bounds(m, vectors)
     qlo, qhi = -2 * e_hi, -2 * e_lo
     zeros = []
     for k in range(m // 2 + 1):
         parts = coefficients(m, k)
-        # At h=0 some sector contains the ground root. Exclude every factor
-        # except the one stated, throughout its rational enclosing interval.
         rest = parts[0]
         while not rest % factor:
             rest = rest // factor
@@ -186,7 +174,14 @@ def run(folder, search=False, output_dir=None):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Compare the electronic product constraint with the effective spin constraint.\n"
+            "\n"
+            "All spin energies are measured for sum(S_i.S_j - 1/4). The interval tests\n"
+            "also establish the exact zero-field optimum for the relevant even cuts.\n"
+        )
+    )
     parser.add_argument("--search", action="store_true")
     args = parser.parse_args()
     run(BASE, args.search)

@@ -1,10 +1,3 @@
-"""Exact eight-site states separated by the electron and spin witnesses.
-
-The operator F fixes the singly occupied component to a chosen direction
-and allows arbitrary charge excitations. Only its algebraic action is used.
-There is no numerical diagonalization in constructing these states.
-"""
-
 import gzip
 import json
 from fractions import Fraction as F
@@ -43,7 +36,6 @@ def dressing(u, seed, steps, scale):
         raise ValueError("positive integer parameters required")
     sites, pairs, hopping = ring_basis()
     if seed == "dimers":
-        # Site-ordered product of four normalized singlets, up to its common factor.
         start = [
             (-1) ** o[::2].count(2) if all({o[i], o[i + 1]} == {1, 2} for i in range(0, 8, 2)) else 0
             for o in sites

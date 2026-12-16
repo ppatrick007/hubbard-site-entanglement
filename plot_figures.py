@@ -1,9 +1,3 @@
-"""Regenerate the four manuscript figures from replayed Hubbard certificates.
-
-Read the bundled inputs by default. Use --data to point to the project data
-directory. A file that differs from the replayed snapshot stops the build.
-"""
-
 from argparse import ArgumentParser
 from ast import literal_eval
 import csv
@@ -25,7 +19,14 @@ HERE = Path(__file__).resolve().parent
 
 
 def parse_args():
-    parser = ArgumentParser(description=__doc__)
+    parser = ArgumentParser(
+        description=(
+            "Regenerate the four manuscript figures from replayed Hubbard certificates.\n"
+            "\n"
+            "Read the bundled inputs by default. Use --data to point to the project data\n"
+            "directory. A file that differs from the replayed snapshot stops the build.\n"
+        )
+    )
     parser.add_argument("--data", type=Path, default=HERE / "data")
     parser.add_argument("--out", type=Path, default=Path("build/figures"))
     parser.add_argument("--audit", type=Path, help="use audit_panel_alignment from PYTHONPATH")
@@ -176,8 +177,6 @@ def cube_and_ring():
     text_at(a, 0.58, 0.47, r"$\phi=\pi$", RED)
     text_at(a, 0.315, 0.142, r"$\propto U^2$", RED, rotation=39, rotation_mode="anchor")
 
-    # The four vertical bonds are the deleted bonds, drawn in the same
-    # coordinate system as the faces. This is the geometry, not a data trace.
     def cube_point(i, j):
         return 0.646 + 0.222 * i + 0.081 * j, 0.060 + 0.074 * j
 
@@ -252,7 +251,6 @@ def cube_and_ring():
 
 
 def tile(ax, record, center, color, pitch=7.6):
-    # Transform lattice coordinates into typographic points in the final axes.
     sites = literal_eval(record["shape"])
     p = np.array([(y, x) for x, y in sites], dtype=float)
     p -= (p.max(axis=0) + p.min(axis=0)) / 2
@@ -269,7 +267,7 @@ def tile(ax, record, center, color, pitch=7.6):
 def square_lattice():
     fig, (a, b) = panels(["Square-lattice thresholds", "Competing tiles at $k=9$"], 157, 38, 47)
     rec = {(int(r["flux"]), int(r["k"])): r for r in read("thresholds", 24)}
-    ks = range(2, 13)  # w_1 = 0 analytically, given separately in the legend text.
+    ks = range(2, 13)
     for flux, color, mark, ms in [(1, RED, "s", 5.1), (0, BLUE, "o", 3.55)]:
         series = [mid(rec[flux, k]) for k in ks]
         a.plot(ks, series, marker=mark, ms=ms, color=color, mew=0.5)

@@ -1,13 +1,3 @@
-"""An entropy upper bound by successive applications of the Golden-Thompson inequality.
-
-Order the sites of a graph of maximum degree four arbitrarily. When adding
-a vertex, d incident bonds lead back to the existing sites. Their hopping
-only involves the normalized sum of their phase-weighted modes (one per
-spin), with amplitude sqrt(d). Removing the new vertex by a partial trace
-costs at most exp(b + c*(d-2)). Summing d counts each bond once, so the
-log partition function of the full shifted Hamiltonian is at most N*b.
-"""
-
 from fractions import Fraction as F
 from functools import lru_cache
 from math import factorial, ceil
@@ -15,11 +5,6 @@ from flint import fmpz_mat
 
 
 def integer_star(d):
-    """Central modes are the low two bits. Similarity removes sqrt(d).
-
-    Conjugate by d**(n_center/2) for d positive. The diagonal entries of
-    every power are unchanged. For d=0 the spectator is decoupled.
-    """
     if type(d) is not int or d not in range(5):
         raise ValueError("expected zero to four adjacent earlier sites")
     b = fmpz_mat(16, 16)
@@ -35,13 +20,6 @@ def integer_star(d):
 
 @lru_cache(None)
 def local_proof(d, alpha, cap):
-    """Check all four eigenvalues of the partial trace against exp(cap).
-
-    The unscaled Hermitian B has spectrum in [-4,6] by the bond norm.
-    The partial trace on the remaining spinful orbital is diagonal by
-    conservation of both spin populations. Taylor tails are bounded on
-    the Hermitian matrix before using the integer similarity.
-    """
     if type(alpha) is not F or type(cap) is not F or not (0 < alpha <= F(4, 5) and cap > 0):
         raise ValueError("use exact inverse temperature and positive log cap")
     n = 64
@@ -58,7 +36,6 @@ def local_proof(d, alpha, cap):
         if k < n:
             power = power * a
             coeff *= alpha / (k + 1)
-    # 0 <= alpha*(6I-B) <= 8I, with four diagonal entries in each partial sum.
     tail = F(4 * 8 ** (n + 1), factorial(n + 1)) / (1 - F(8, n + 2))
     target = 6 * alpha + cap
     lower = sum(target**k / factorial(k) for k in range(n + 1))
@@ -70,10 +47,6 @@ def local_proof(d, alpha, cap):
 
 @lru_cache(None)
 def envelope(flux):
-    """The two parameter choices target different energy floors.
-
-    The local inequality itself holds for any hopping phases.
-    """
     if type(flux) is not int or flux not in (0, 1):
         raise ValueError("use flux label zero or one")
     alpha, cap, slope = (
@@ -86,13 +59,11 @@ def envelope(flux):
 
 
 def star_grid(q, floor, flux):
-    """Largest multiple of 0.001 with strict variational separation on this test."""
     alpha, cap, _ = envelope(flux)
     return grid(q, floor, alpha, cap)
 
 
 def box_grid(q, floor, flux, rows, cols):
-    """Credit missing boundary edges once per whole open sample."""
     if any(type(n) is not int or n < 1 for n in (rows, cols)):
         raise ValueError("positive open sample dimensions required")
     alpha, cap, slope = envelope(flux)

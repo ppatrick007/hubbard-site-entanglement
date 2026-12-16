@@ -1,5 +1,3 @@
-"""The release archive must reject unsafe members before extracting any file."""
-
 from io import BytesIO
 import hashlib
 import tarfile

@@ -1,10 +1,3 @@
-"""Inequivalent sites on an eight-site Hubbard ring.
-
-In units t=1 the two bonds incident to site zero have hopping r, all
-others have hopping one. Scale all energies by four before checking
-rational quarter steps. The chosen sites and cuts are fixed by the code.
-"""
-
 import argparse
 import gzip
 import json
@@ -93,7 +86,15 @@ def calculate(folder, search=False):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Inequivalent sites on an eight-site Hubbard ring.\n"
+            "\n"
+            "In units t=1 the two bonds incident to site zero have hopping r, all\n"
+            "others have hopping one. Scale all energies by four before checking\n"
+            "rational quarter steps. The chosen sites and cuts are fixed by the code.\n"
+        )
+    )
     parser.add_argument("--search", action="store_true")
     rows = calculate(BASE, parser.parse_args().search)
     write_csv(BASE / "defect.csv", rows)

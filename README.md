@@ -4,14 +4,14 @@ Zheng Pan and Rundong Zhao
 
 This repository reproduces the numerical results for the half-filled repulsive Hubbard model on bipartite graphs. It includes the Hamiltonians, integer certificates for the small clusters, finite variational states, checks of the continuous-flux crossing, and scripts for the four figures and four tables. A party is a lattice site with both spin modes. Energies use the hopping magnitude as the unit unless the label specifies the exchange energy.
 
-[Data and conventions](DATA.md) · [Certificate archives](https://github.com/ppatrick007/hubbard-site-entanglement/releases/tag/v2.1.0) · [Conditional Lean proofs](formal/README.md)
+[Data and conventions](DATA.md) · [Certificate archives](https://github.com/ppatrick007/hubbard-site-entanglement/releases/tag/v2.1.1) · [Conditional Lean proofs](formal/README.md)
 
 ## Reproduce the results
 
 Use Python 3.12. The pinned calculation environment used Python 3.12.16. Clone the matching tag and install the dependencies in a virtual environment.
 
 ~~~sh
-gh repo clone ppatrick007/hubbard-site-entanglement -- --branch v2.1.0 --depth 1
+gh repo clone ppatrick007/hubbard-site-entanglement -- --branch v2.1.1 --depth 1
 cd hubbard-site-entanglement
 python3.12 -m venv .venv
 . .venv/bin/activate
@@ -24,7 +24,7 @@ python -m interface_energy.verify --part rings
 The ring, cube, projection, and defect calculations need only the checkout. The full calculation uses four release archives totaling 654,745,600 bytes. With access to the repository, use the authenticated GitHub CLI to retrieve them. For offline use, place the four tar files in the downloads directory and start at the archive installation step.
 
 ~~~sh
-gh release download v2.1.0 --repo ppatrick007/hubbard-site-entanglement --pattern '*.tar' --dir downloads
+gh release download v2.1.1 --repo ppatrick007/hubbard-site-entanglement --pattern '*.tar' --dir downloads
 python -m interface_energy.archive --from-dir downloads
 python -m interface_energy.verify --workers 6
 python -m interface_energy.independent

@@ -8,7 +8,6 @@ def test_shifted_singlet_chain_and_uniform_spin():
     assert basis_lower(2, F(-10001, 10000))
     assert not basis_lower(2, F(-1) + F(1, 10**30))
     assert not basis_lower(2, F(-1))
-    # A staggered field lowers the true dimer energy.
     assert not basis_lower(2, F(-1), F(1, 4), F(1, 4))
 
 
@@ -21,6 +20,5 @@ def test_eight_site_spin_order_and_reference():
     a = enclosure()
     assert all(lo <= hi and hi - lo < F(1, 10000) for lo, hi in a.values())
     assert a[2][1] < min(a[i][0] for i in (1, 3, 4))
-    # Figure 3 of Siloi and Troiani, qubit panel, shifted energy differences.
     for i, reading in [(1, 0.526), (2, 0.408), (3, 0.509), (4, 0.419)]:
         assert abs(float(a[i][0] - a[0][1]) - reading) < 0.002

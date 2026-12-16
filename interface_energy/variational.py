@@ -1,9 +1,3 @@
-"""Optional larger open tiles and exact transfer for spinful integer matrix product states.
-
-Only the search requires TeNPy. The checker reconstructs signed bonds from
-the graph and rejects inconsistent local charges or a vanishing state.
-"""
-
 from pathlib import Path
 from fractions import Fraction as F
 import argparse
@@ -112,7 +106,6 @@ def quotient(g, u, tensors, order):
         i, j = sorted([order.index(a), order.index(b)])
         future[i].append((j, t))
 
-    # In |up down> the down annihilator contributes a minus sign.
     norm = fmpz_mat([[1]])
     total = fmpz_mat([[0]])
     strings = {}
@@ -147,7 +140,6 @@ def quotient(g, u, tensors, order):
 
 
 def block_quotient(g, u, tensors, order):
-    """Exact MPO transfer using a dictionary of nonzero charge blocks."""
     if (
         type(u) is not int
         or len(tensors) != g.n
@@ -167,8 +159,6 @@ def block_quotient(g, u, tensors, order):
     def add(dest, ij, z):
         dest[ij] = dest[ij] + z if ij in dest else z
 
-    # Environments carry identity, Hamiltonian and two open strings for
-    # each pending right endpoint. For the hopping, add the adjoint at closure.
     endpoints = [[] for _ in range(g.n)]
     for i, j, w in g.edges:
         p, q = sorted((order.index(i), order.index(j)))
@@ -241,7 +231,14 @@ def read(path, n):
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(
+        description=(
+            "Optional larger open tiles and exact transfer for spinful integer matrix product states.\n"
+            "\n"
+            "Only the search requires TeNPy. The checker reconstructs signed bonds from\n"
+            "the graph and rejects inconsistent local charges or a vanishing state.\n"
+        )
+    )
     p.add_argument("path", type=Path)
     p.add_argument("--size", type=int, default=6)
     p.add_argument("--flux", type=int, choices=[0, 1], default=0)

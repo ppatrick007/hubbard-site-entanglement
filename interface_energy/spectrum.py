@@ -1,10 +1,3 @@
-"""Sandwich the half-filled repulsive Hubbard ground energy in a matrix cone.
-
-The optional search uses sparse floating point eigenvectors. certify() uses
-exact matrix inequalities. Floating-point work only proposes a Gram factor. One proof
-matrix C and a rational floor suffice, even on graphs with fermion signs.
-"""
-
 from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations
@@ -18,7 +11,6 @@ def basis(n):
 
 
 def channels(graph):
-    """Columns of the one-species hopping matrix in increasing site order."""
     states = basis(graph.n)
     index = {x: i for i, x in enumerate(states)}
     for x in states:
@@ -31,7 +23,6 @@ def channels(graph):
 
 
 def positive(m):
-    """A = L D^{-1} L^T from exact pivot-free fraction-free elimination."""
     if not m.is_square() or m != m.transpose():
         return False
     p, factor, d, r = m.fflu()
@@ -44,11 +35,6 @@ def positive(m):
 
 
 def fast_positive(m):
-    """An integer Gram matrix plus a strictly diagonally dominant remainder.
-
-    Floating-point operations only propose a factor. The acceptance test
-    contains no floating-point comparison. A failure can use positive(m).
-    """
     import numpy as np
 
     if not m.is_square() or m != m.transpose():
@@ -76,7 +62,6 @@ def fast_positive(m):
 def check_pd(m):
     if m.nrows() < 24:
         return positive(m)
-    # Avoid unbounded intermediate integer growth on untrusted large inputs.
     return fast_positive(m) or (m.nrows() <= 128 and positive(m))
 
 
@@ -108,7 +93,6 @@ def onsite(graph, u):
 
 
 def apply_twice(graph, u, c):
-    """Twice the transformed Hamiltonian acting on an integer coefficient matrix."""
     states = basis(graph.n)
     n = len(states)
     h = fmpz_mat(n, n)
@@ -172,7 +156,6 @@ def sparse_action(graph, u):
 
 
 def search(graph, u):
-    """Symmetric starting matrix and deterministic Lanczos search."""
     import numpy as np
     from scipy.sparse.linalg import eigsh
 
@@ -188,7 +171,6 @@ def search(graph, u):
 
 
 def bracket(graph, u, digits=7):
-    """A failed matrix inequality is an error, never an accepted estimate."""
     import numpy as np
 
     approx, c = search(graph, u)

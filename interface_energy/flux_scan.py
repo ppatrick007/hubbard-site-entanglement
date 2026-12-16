@@ -1,10 +1,3 @@
-"""Prove the full flux envelope for square-lattice site depth nine.
-
-Subdivide until a lower chord minus its curvature penalty exceeds an
-upper quadratic at both endpoints. The resulting proof covers intervals.
-The location and uniqueness of the remaining switch use rational tests.
-"""
-
 import argparse
 from fractions import Fraction as F
 import gzip
@@ -23,7 +16,6 @@ right = F("1.07016")
 
 
 def atan_interval(q):
-    """Consecutive alternating partial sums on [0,1)."""
     if not 0 <= q < 1:
         raise ValueError("invalid argument")
     a = sum((-1) ** i * q ** (2 * i + 1) / (2 * i + 1) for i in range(10))
@@ -31,7 +23,6 @@ def atan_interval(q):
 
 
 def phi_ratio(p):
-    """Enclose phi/pi near the crossing using Machin's identity."""
     a, b = atan_interval(F(1, 5))
     c, d = atan_interval(F(1, 239))
     pi_lo, pi_hi = 16 * a - 4 * d, 16 * b - 4 * c
@@ -40,7 +31,6 @@ def phi_ratio(p):
 
 
 def strict(g, lows, w, center, a, b):
-    """Minimum certified separation on [a,b]. Center is a trial for w."""
     half = (b - a) / 2
     error = (curvature(g) + curvature(w)) * half**2 / 2
     return (
@@ -49,7 +39,6 @@ def strict(g, lows, w, center, a, b):
 
 
 def slopes(sample, a, b):
-    """At the bracket endpoints certify opposite orderings and throughout a slope gap."""
     if not a < b or not (
         sample(square, a).hi < sample(ladder, a).lo and sample(ladder, b).hi < sample(square, b).lo
     ):
@@ -109,7 +98,6 @@ class Records:
 
 
 def compare(sample, g, w, a, b, level=0):
-    """Certify e_g(p) > e_w(p) throughout a closed interval."""
     c = (a + b) / 2
     lows = [sample(g, p).lo for p in (a, b)]
     gap = strict(g, lows, w, sample(w, c), a, b)
@@ -240,6 +228,14 @@ def run(folder=BASE, generate=False):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Prove the full flux envelope for square-lattice site depth nine.\n"
+            "\n"
+            "Subdivide until a lower chord minus its curvature penalty exceeds an\n"
+            "upper quadratic at both endpoints. The resulting proof covers intervals.\n"
+            "The location and uniqueness of the remaining switch use rational tests.\n"
+        )
+    )
     parser.add_argument("--search", action="store_true")
     run(BASE, parser.parse_args().search)

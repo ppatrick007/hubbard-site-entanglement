@@ -1,11 +1,3 @@
-"""One-sided finite-sample test on open rectangles at reference coupling U/t=4.
-
-Use fresh independent copies of the same state in every setting. Preselect the
-geometry, hopping phases, number of measurements per setting and allowance.
-Measurement errors or drift need separate controls. All sites in the same
-image may be arbitrarily correlated.
-"""
-
 import argparse
 import csv
 from math import ceil
@@ -17,7 +9,6 @@ from .inventory import BASE
 
 
 def settings(rows, cols):
-    """Half ranges of centered readings, with x ranging over rows."""
     if any(type(n) is not int or n < 1 for n in (rows, cols)):
         raise ValueError("positive integral dimensions required")
     counts = dict(charge=rows * cols)
@@ -43,7 +34,6 @@ def checked(rows, cols, counts):
 
 
 def bound(rows, cols, counts, r):
-    """Upper bound exp(-x) by the reciprocal of the positive Taylor sum for exp(x)."""
     if type(r) is not F or r <= 0:
         raise ValueError("expected a positive rational statistical allowance per site")
     w = checked(rows, cols, counts)
@@ -63,7 +53,6 @@ def estimate(rows, cols, counts, totals):
     ):
         raise ValueError("incomplete or out-of-range measurement total")
     n = rows * cols
-    # At sharp half filling there are equally many holes and doublons.
     charge = totals["charge"] + n * counts["charge"]
     if charge % 4 or charge > 4 * (n // 2) * counts["charge"]:
         raise ValueError("charge total incompatible with sharp half filling")
@@ -89,7 +78,6 @@ def read(file):
 
 
 def plans(folder=BASE):
-    """Check size and power using the two exact trial quotients, with no mock data."""
     from .thermal import FLOORS
 
     with (folder / "thermal.csv").open() as f:
@@ -127,7 +115,16 @@ def plans(folder=BASE):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "One-sided finite-sample test on open rectangles at reference coupling U/t=4.\n"
+            "\n"
+            "Use fresh independent copies of the same state in every setting. Preselect the\n"
+            "geometry, hopping phases, number of measurements per setting and allowance.\n"
+            "Measurement errors or drift need separate controls. All sites in the same\n"
+            "image may be arbitrarily correlated.\n"
+        )
+    )
     parser.add_argument("--rows", type=int, required=True)
     parser.add_argument("--cols", type=int, required=True)
     parser.add_argument("--flux", type=int, choices=[0, 1], required=True, help="in units of pi")

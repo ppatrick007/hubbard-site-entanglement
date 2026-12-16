@@ -1,10 +1,3 @@
-"""Reconstruct the published recurrence with all up modes before all down modes.
-
-Separate from the site-interleaved action in projection.py. Off-site hopping
-within each spin uses an open-chain minus sign and a plus sign across the
-seam, since three occupied sites intervene in a four-fermion sector.
-"""
-
 from fractions import Fraction as F
 from itertools import combinations
 import csv
@@ -26,7 +19,6 @@ def reference(u, seed, steps, scale, *, include_doublons=True):
             diff = sorted(up ^ other)
             if len(diff) == 2:
                 h[i, j] = {1: -1, 7: 1}.get(diff[1] - diff[0], 0)
-        # A local singlet gives equal signs in the two-species ordering.
         ok = (
             up == {0, 2, 4, 6}
             if seed == "neel"

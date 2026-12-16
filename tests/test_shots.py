@@ -1,5 +1,3 @@
-"""Single-state coverage, energy conventions and strict decisions for the five settings."""
-
 from fractions import Fraction as F
 import pytest
 from interface_energy.shots import settings, trial_plan, bound, estimate, read, plans
@@ -33,8 +31,6 @@ def test_power_and_size_bound():
 
 def test_read_centered_totals(tmp_path):
     p = tmp_path / "data.csv"
-    # A single isolated spin-balanced dimer in its bonding orbital carries
-    # shifted interaction 2, hopping -2 and hence zero mean reference energy.
     p.write_text("setting,shots,centered_total\ncharge,10,0\nx0,10,-20\n")
     counts, tot = read(p)
     assert estimate(2, 1, counts, tot) == 0
@@ -55,14 +51,12 @@ def test_read_centered_totals(tmp_path):
 
 
 def test_half_filled_totals_must_be_attainable():
-    # Each half-filled image has the same number of holes and doublons.
     counts = trial_plan(18, 6, 200)
     totals = dict(charge=-1620002, x0=-615600, x1=-547200, y0=-615600, y1=-410400)
     with pytest.raises(ValueError):
         estimate(18, 6, counts, totals)
     totals["charge"] = -1620000
     assert estimate(18, 6, counts, totals) < 0
-    # x0 covers every site. N particles split between the two eigenmodes.
     with pytest.raises(ValueError):
         estimate(18, 6, counts, dict(totals, x0=-615599))
     with pytest.raises(ValueError):

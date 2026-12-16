@@ -1,5 +1,3 @@
-"""Exact open-tile trials and two certified entropy bounds. All scalar tests use rationals."""
-
 from fractions import Fraction as F
 from functools import lru_cache
 from math import factorial
@@ -11,7 +9,6 @@ from math import ceil, floor
 
 
 def blocks(flux):
-    """Four-site plaquette with twice the physical hopping and unchanged U=4."""
     if flux not in (0, 1):
         raise ValueError("the auxiliary matrix uses real signs")
     g = rectangle(2, 2, flux)
@@ -38,7 +35,6 @@ def exponential(x, n):
 
 @lru_cache(None)
 def local_bound(flux):
-    """Prove log Tr exp(-H_aux/2) / 4 < cap, using 96 Taylor powers."""
     cap = F(13971 if flux == 0 else 14216, 10000)
     n = 96
     traces = [0] * (n + 1)
@@ -55,7 +51,6 @@ def local_bound(flux):
                 power = power * a
     if traces[0] != 256:
         raise ValueError("missing occupation sectors")
-    # Eigenvalues of a/2 lie in [0,20] by the single-bond norm bound.
     approx = sum(F(t, 2**k * factorial(k)) for k, t in enumerate(traces))
     tail = F(256 * 20 ** (n + 1), factorial(n + 1)) / (1 - F(20, n + 2))
     if approx + tail >= exponential(12 + 4 * cap, n):
@@ -73,7 +68,6 @@ def thermal_test(q, floor, flux, temperature):
 
 
 def cutoff(q, floor, flux):
-    """Largest multiple of 0.001 with strictly positive energy separation."""
 
     bound = (floor - q) / (local_bound(flux) + floor / 2)
     result = F(ceil(1000 * bound) - 1, 1000)
@@ -81,7 +75,6 @@ def cutoff(q, floor, flux):
     return result
 
 
-# Geometries, bond dimensions and Hamiltonians are fixed outside the files.
 TILES = ((6, 128, 12), (6, 512, 20), (18, 512, 20))
 FLOORS = (F("-.6798420"), F("-.8265245"))
 
@@ -109,7 +102,6 @@ def evaluate(folder, width, chi, flux, limit):
 
 
 def certificate(width, chi, flux, limit, q):
-    """Rational comparisons, kept separate from the integer tensor contraction."""
     alpha, g, slope = envelope(flux)
     star_theta, star_margin = star_grid(q, limit, flux)
     single_box_theta, single_box_margin = box_grid(q, limit, flux, width, 6)
@@ -173,7 +165,6 @@ def run(source, out, workers=1):
         from concurrent.futures import ProcessPoolExecutor
 
         with ProcessPoolExecutor(max_workers=min(len(tasks), workers)) as pool:
-            # Start the largest contractions first but preserve table order.
             jobs = [pool.submit(evaluate, *args) for args in reversed(tasks)]
             results = [job.result() for job in reversed(jobs)]
     write_csv(out / "thermal.csv", results)

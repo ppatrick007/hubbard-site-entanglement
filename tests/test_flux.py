@@ -1,5 +1,3 @@
-"""Complex arithmetic, signed special cases, and interpolation safeguards."""
-
 from fractions import Fraction as F
 from itertools import product
 import pytest
@@ -50,7 +48,6 @@ def test_continuum_bounds_reject_false_bracket():
     cached = lru_cache(None)(lambda g, p: point(g, p, 8))
     gap = slopes(cached, left, right)
     assert gap > F(1, 50)
-    # Cells entirely before the switch cannot bracket the sign change.
     with pytest.raises(ValueError):
         slopes(cached, F("1.0700"), F("1.070001"))
     assert F("0.52313") < phi_ratio(left)[0] < phi_ratio(right)[1] < F("0.52314")

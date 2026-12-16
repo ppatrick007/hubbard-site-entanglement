@@ -1,5 +1,3 @@
-"""Simple bipartite graphs and signed integer hopping amplitudes."""
-
 from dataclasses import dataclass
 from itertools import product
 
@@ -58,7 +56,6 @@ def cycle(n, sign=1):
 
 
 def shape_graph(shape, pi_flux=False):
-    """Open induced subgraph, with the optional gauge t_y(x)=(-1)^x."""
     sites = tuple(sorted(shape))
     ids = {p: i for i, p in enumerate(sites)}
     if len(sites) != len(ids):

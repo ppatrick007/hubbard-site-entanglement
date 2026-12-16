@@ -1,5 +1,3 @@
-"""Build the four publication tables from rational data using directed rounding."""
-
 import argparse
 import ast
 import csv
@@ -95,6 +93,10 @@ def render(source, output):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Build the four publication tables from rational data using directed rounding."
+        )
+    )
     parser.add_argument("--out", type=Path, default=Path("figures"))
     render(BASE, parser.parse_args().out)

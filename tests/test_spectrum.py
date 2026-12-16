@@ -1,5 +1,3 @@
-"""Checks against the original site Fock space with the conventional positive-U term."""
-
 from itertools import combinations
 from fractions import Fraction
 
@@ -79,7 +77,6 @@ def test_exact_gram_residual_check_disallows_nonpositive_big_matrices():
     b = a * 2**120
     b[1, 0] += 1
     assert not fast_positive(b)
-    # The lowest eigenvalue is negative even though a float conversion hides the sign.
     b = fmpz_mat([[2**100 for i in range(n)] for j in range(n)])
     b[0, 0] -= 1
     assert not fast_positive(b)

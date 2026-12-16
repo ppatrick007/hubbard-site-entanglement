@@ -1,10 +1,3 @@
-"""Install or package the certificate archives, validating their SHA-256 digests.
-
-Run python -m interface_energy.archive from the project root, or use
---part square, --part flux or --part thermal for selected data. All other
-inputs are small enough to ship in the code repository.
-"""
-
 import argparse
 from hashlib import sha256
 import json
@@ -17,7 +10,7 @@ from urllib.request import urlopen
 
 from .inventory import BASE
 
-VERSION = "v2.1.0"
+VERSION = "v2.1.1"
 URL = f"https://github.com/ppatrick007/hubbard-site-entanglement/releases/download/{VERSION}"
 PARTS = {"square": ("clusters_U4", "extended"), "flux": ("flux",), "thermal": ("thermal",)}
 REGISTRY = BASE / "archives.json"
@@ -36,7 +29,6 @@ def safe(name):
 
 
 def pack(out):
-    """Create deterministic flat archives in an explicitly supplied directory."""
     out.mkdir(parents=True, exist_ok=True)
     registry = {}
     for part, labels in PARTS.items():
@@ -64,7 +56,6 @@ def pack(out):
 
 
 def checked_extract(path, expected, root, label):
-    """Verify first. Only regular files directly in the declared data folder are allowed."""
     if digest(path) != expected:
         raise ValueError(f"bad SHA-256 for {path.name}")
     if not re.fullmatch("[A-Za-z0-9_]+", label):
@@ -94,7 +85,6 @@ def checked_extract(path, expected, root, label):
                 shutil.copyfileobj(a, b)
         if not seen:
             raise ValueError("empty archive")
-        # Stage completely before exposing any member.
         if dest.exists() or dest.is_symlink():
             raise FileExistsError(dest)
         stage.rename(dest)
@@ -132,7 +122,15 @@ def fetch(part, source=None):
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(
+        description=(
+            "Install or package the certificate archives, validating their SHA-256 digests.\n"
+            "\n"
+            "Run python -m interface_energy.archive from the project root, or use\n"
+            "--part square, --part flux or --part thermal for selected data. All other\n"
+            "inputs are small enough to ship in the code repository.\n"
+        )
+    )
     p.add_argument("--part", choices=["all", *PARTS], default="all")
     options = p.add_mutually_exclusive_group()
     options.add_argument("--from-dir", type=Path, help="read already downloaded files")

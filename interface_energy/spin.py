@@ -1,10 +1,3 @@
-"""Independent spin-1/2 benchmark for the four connected cuts of the eight-site ring.
-
-Energies use sum(S_i.S_j - 1/4) throughout. The physical excitation of an
-interface is unchanged by this uniform shift. No equal-field assumption
-is made in the lower bound. All global decisions have rational checks.
-"""
-
 from fractions import Fraction as F
 from functools import lru_cache
 from itertools import combinations
@@ -17,7 +10,6 @@ from .spectrum import positive
 
 @lru_cache(None)
 def tensors(n, k, ring=False):
-    """Twice the spin Hamiltonian and twice the two staggered magnetizations."""
     states = [sum(1 << i for i in occ) for occ in combinations(range(n), k)]
     lookup = {s: i for i, s in enumerate(states)}
     h = np.zeros((len(states), len(states)), dtype=np.int64)
@@ -39,7 +31,6 @@ def sector(n, k, ring):
 
 
 def basis_lower(n, floor, x=F(0), y=F(0), ring=False):
-    """Verify the floor in every S_z block for two staggered end fields x,y."""
     d = lcm(floor.denominator, x.denominator, y.denominator)
     a, b, c = int(x * d), int(y * d), 2 * int(floor * d)
     for k in sorted(range(n + 1), key=lambda v: abs(2 * v - n)):
@@ -53,7 +44,6 @@ def basis_lower(n, floor, x=F(0), y=F(0), ring=False):
 
 
 def propose_spin(n, field=0, ring=False):
-    """Propose an integer vector in a fixed-magnetization sector."""
     best = None
     for k in range(n + 1):
         a, left, r = tensors(n, k, ring)
@@ -94,11 +84,6 @@ def trial(n, field=0, ring=False, vectors=None):
 
 
 def dual_check(n, beta, target, limit=17):
-    """Enclose the full two-field square by concavity of its lowest eigenvalue.
-
-    Subtract the worst interpolation error of (x^2+y^2)/(2 beta).
-    A zero result reports failure and is never taken as a lower bound.
-    """
     if beta <= 0:
         raise ValueError("positive Young parameter required")
 
@@ -109,7 +94,6 @@ def dual_check(n, beta, target, limit=17):
         floor = target - (x * x + y * y) / (2 * beta) + width * width / (4 * beta)
         return basis_lower(n, floor, x, y)
 
-    # Interchanging endpoints is a reflection followed by a spin flip for even n.
     def region(i, j, p):
         if i > j:
             return True
@@ -122,7 +106,6 @@ def dual_check(n, beta, target, limit=17):
 
 
 def enclosure(report=None, vectors=None):
-    """Return verified (lower,upper) total energies for uncut and all connected splits."""
     out = {}
 
     def verify(lo, hi, ok):
@@ -137,7 +120,6 @@ def enclosure(report=None, vectors=None):
     hi = e - (left + r + 1) / 2
     lo = F("-5.12493261")
     out[1] = verify(lo, hi, basis_lower(7, lo + F(1, 2), F(1, 2), F(1, 2)))
-    # The ratios and fields guide the search. The inequality is checked globally.
     pars = {
         2: (F(1), F("-1.000001"), F("-3.743578"), 0, 0),
         3: (F(9101, 10000), F("-1.615434"), F("-3.026950"), 0.34414262, 0.37813413),

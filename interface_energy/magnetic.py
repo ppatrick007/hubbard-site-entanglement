@@ -1,10 +1,3 @@
-"""Exact enclosures over a continuous magnetic flux at U/t=4.
-
-The parameter p ranges from 0 to 2. On [0,1] phi=2 atan p and on [1,2]
-phi=pi-2 atan(2-p). The complex links are Gaussian rationals at every
-rational p. No rounding assumptions on the eigensolver enter the verifier.
-"""
-
 from dataclasses import dataclass
 from fractions import Fraction as F
 from functools import lru_cache
@@ -23,7 +16,6 @@ class Magnetic:
 
 
 def gauge(shape):
-    """Encode powers of the flux in a tree gauge; global conjugation is harmless."""
     shape = tuple(sorted(shape))
     plain = shape_graph(shape)
 
@@ -41,8 +33,6 @@ def gauge(shape):
                     queue.append(j)
         if len(potential) != len(order):
             raise ValueError("disconnected cluster")
-        # Relabel and optimize the integer gauge by single-site changes.
-        # Only strict improvements are used, so termination is automatic.
         again = True
         while again:
             again = False
@@ -71,7 +61,6 @@ def gauge(shape):
 
 
 def phase(p):
-    """Return exact (Re exp(i phi), Im exp(i phi), dphi/dp)."""
     if type(p) is not F or not 0 <= p <= 2:
         raise ValueError("rational flux coordinate in [0,2] required")
     x = min(p, 2 - p)
@@ -124,7 +113,6 @@ def numeric(g, p):
 
 
 def hopping(g, p):
-    """Integer real/imaginary parts of K, its derivative with respect to phi and common scale."""
     re, im, slope = phase(p)
     max_power = max([0] + [abs(m) for _, _, m in g.edges])
     from math import lcm

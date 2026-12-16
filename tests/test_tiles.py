@@ -1,5 +1,3 @@
-"""Integer variational construction in the untransformed electron basis."""
-
 from fractions import Fraction as F
 import pytest
 import numpy as np

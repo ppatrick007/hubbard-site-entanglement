@@ -1,5 +1,3 @@
-"""Algebraic spin reference and fixed-size Hubbard checks."""
-
 from fractions import Fraction as F
 
 from interface_energy.contact import even_squares, reference, ring_record, ring_intervals

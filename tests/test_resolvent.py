@@ -1,5 +1,3 @@
-"""Cross-check the local variational generator in the full Fock basis."""
-
 from fractions import Fraction as F
 import numpy as np
 from interface_energy.resolvent import (
@@ -13,7 +11,6 @@ from interface_energy.resolvent import (
 
 
 def test_weak_limit_and_strong_limit():
-    # Check both powers with the full finite-U correction, not an asymptotic fit.
     for u in (F(1, 10**6), F(1), F(10**6)):
         expected = u**2 / (24**2 * (1152 + 25 * u) ** 2 * 72 * (24 + u))
         assert constants(3, F(3), u)[-1] == expected

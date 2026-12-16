@@ -1,5 +1,3 @@
-"""Independent checks for splitting a graph Hamiltonian across shared sites."""
-
 import pytest
 from interface_energy.clusters import canonical_problem, classify
 from interface_energy.covers import splits, pieces, check_cover

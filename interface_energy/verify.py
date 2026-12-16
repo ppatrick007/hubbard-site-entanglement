@@ -1,10 +1,3 @@
-"""Read-only replay of every numerical acceptance decision in the Letter.
-
-The rings comparison is self-contained in the checkout. The other
-checks need the corresponding release archives. Search and
-numerical cross-checks live in separate modules.
-"""
-
 import argparse
 import csv
 import json
@@ -106,7 +99,15 @@ def replay_thermal(folder, workers=1):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=(
+            "Read-only replay of every numerical acceptance decision in the Letter.\n"
+            "\n"
+            "The rings comparison is self-contained in the checkout. The other\n"
+            "checks need the corresponding release archives. Search and\n"
+            "numerical cross-checks live in separate modules.\n"
+        )
+    )
     parser.add_argument("--part", choices=["all", "rings", "square", "flux", "thermal"], default="all")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--data", type=Path, default=inventory.BASE)
@@ -117,7 +118,6 @@ def main():
     if args.part in ("all", "rings"):
         replay_rings(args.data)
     if args.part == "all" and args.workers >= 3:
-        # Read-only domains are independent. Return success only after every check.
         from concurrent.futures import ProcessPoolExecutor
 
         thermal_workers = min(2, args.workers - 2)

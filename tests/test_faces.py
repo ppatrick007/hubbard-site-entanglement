@@ -1,5 +1,3 @@
-"""The curve is a prescribed bipartition, with all four joining bonds cut."""
-
 from fractions import Fraction as F
 from math import sqrt
 import pytest

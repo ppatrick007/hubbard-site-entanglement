@@ -1,5 +1,3 @@
-"""Compare the two-orbital reduction to full stars in the physical occupation basis."""
-
 from fractions import Fraction as F
 import numpy as np
 import pytest
@@ -9,7 +7,6 @@ from interface_energy.thermal import FLOORS
 
 
 def full_star(d):
-    # Explicit center-last Fock ordering with complex phases and no down-hole transform.
     n = 4 ** (d + 1)
     mask = 3 << (2 * d)
     h = np.zeros((n, n), complex)

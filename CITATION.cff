@@ -7,9 +7,9 @@ authors:
     given-names: Zheng
   - family-names: Zhao
     given-names: Rundong
-version: 2.1.0
+version: 2.1.1
 repository-code: "https://github.com/ppatrick007/hubbard-site-entanglement"
-url: "https://github.com/ppatrick007/hubbard-site-entanglement/releases/tag/v2.1.0"
+url: "https://github.com/ppatrick007/hubbard-site-entanglement/releases/tag/v2.1.1"
 license:
   - MIT
   - CC-BY-4.0
