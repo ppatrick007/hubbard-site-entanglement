@@ -1,0 +1,14 @@
+/data/clusters_U4/
+/data/extended/
+/data/flux/
+/data/thermal/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.lake/
+.DS_Store
+/build/
+/downloads/
+*.log

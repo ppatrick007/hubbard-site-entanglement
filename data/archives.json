@@ -1,0 +1,30 @@
+{
+  "clusters_U4": {
+    "part": "square",
+    "name": "hubbard-clusters_U4.tar",
+    "size": 107233280,
+    "files": 879,
+    "sha256": "e4e76387d5047edf30af7a763bcc5166f5c780e262c267faa2b84e8575af40aa"
+  },
+  "extended": {
+    "part": "square",
+    "name": "hubbard-extended.tar",
+    "size": 398028800,
+    "files": 1041,
+    "sha256": "8f18c62fee9a2cc7fb7fe2d541947f8f92ec76713f3a22c849a8920e2b55b737"
+  },
+  "flux": {
+    "part": "flux",
+    "name": "hubbard-flux.tar",
+    "size": 99368960,
+    "files": 203,
+    "sha256": "265c57838f8c21e0bcd98c751468f2499da354981803ef13cafe0857c14d70f4"
+  },
+  "thermal": {
+    "part": "thermal",
+    "name": "hubbard-thermal.tar",
+    "size": 50114560,
+    "files": 6,
+    "sha256": "9d829c181330e63dff51c58b53ca343ba5881ba595331fbc6e5160e471a22ea6"
+  }
+}
